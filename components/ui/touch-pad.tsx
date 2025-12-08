@@ -1,14 +1,21 @@
 import { useState } from "react";
-import { StyleProp, StyleSheet, ViewStyle } from "react-native";
+import { Pressable, StyleProp, StyleSheet, ViewStyle } from "react-native";
+import { PressableProps } from "react-native/Libraries/Components/Pressable/Pressable";
 import { ThemedText } from "../themed-text";
 import { ThemedView } from "../themed-view";
 
 type TTouchPadProps = {
   playerName: string;
   containerStyle?: StyleProp<ViewStyle>;
-};
+} & PressableProps;
 
-export function TouchPad({ containerStyle, playerName }: TTouchPadProps) {
+export function TouchPad({
+  containerStyle,
+  playerName,
+  onPressIn,
+  onPressOut,
+  ...rest
+}: TTouchPadProps) {
   const [isPressed, setIsPress] = useState(false);
   const onPress = () => {
     console.log("I am Pressed");
@@ -19,17 +26,31 @@ export function TouchPad({ containerStyle, playerName }: TTouchPadProps) {
     setIsPress(false);
   };
   return (
-    <ThemedView
+    <Pressable
       style={[
         style.container,
         containerStyle,
         isPressed ? style.isPressed : null,
       ]}
-      onPointerUp={onLift}
-      onPointerDown={onPress}
+      onPressIn={(e) => {
+        onPress();
+        if (onPressIn instanceof Function) {
+          onPressIn(e);
+        }
+      }}
+      onPressOut={(e) => {
+        onLift();
+        onPress();
+        if (onPressOut instanceof Function) {
+          onPressOut(e);
+        }
+      }}
+      {...rest}
     >
-      <ThemedText type="title">{playerName}</ThemedText>
-    </ThemedView>
+      <ThemedView>
+        <ThemedText type="title">{playerName}</ThemedText>
+      </ThemedView>
+    </Pressable>
   );
 }
 

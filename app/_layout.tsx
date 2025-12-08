@@ -21,6 +21,7 @@ export default function RootLayout() {
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="StartScreen" />
         <Stack.Screen name="index" />
+        <Stack.Screen name="gameOverScreen" />
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>

@@ -3,7 +3,6 @@ import { useEffect } from "react";
 import {
   Image,
   ImageSourcePropType,
-  Pressable,
   StyleProp,
   StyleSheet,
   ViewStyle,
@@ -23,33 +22,23 @@ export function ImageContainer({
 }: TImageProps) {
   const player = useAudioPlayer(audioSource);
   useEffect(() => {
-    console.log("Play music");
     player.play();
-    return;
+    return () => {
+      // if (player.playing) {
+      //   player.pause();
+      //   player.remove();
+      // }
+    };
   }, [audioSource]);
-  const play = () => {
-    console.log("Play music");
-    player.play();
-  };
-  const pause = () => {
-    console.log("Pause music");
-    player.pause();
-  };
 
   return (
-    <Pressable
-      style={[styles.imageContainer, containerStyle]}
-      onPressOut={pause}
-      onPressIn={play}
-    >
-      <ThemedView>
-        <Image
-          style={[styles.img]}
-          source={imageSource}
-          resizeMode="contain"
-        ></Image>
-      </ThemedView>
-    </Pressable>
+    <ThemedView style={[styles.imageContainer, containerStyle]}>
+      <Image
+        style={[styles.img]}
+        source={imageSource}
+        resizeMode="contain"
+      ></Image>
+    </ThemedView>
   );
 }
 

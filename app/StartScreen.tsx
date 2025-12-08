@@ -6,8 +6,9 @@ import { TimerContainer } from "@/components/ui/game-start";
 import { ImageContainer } from "@/components/ui/imageContainer";
 import { TouchPad } from "@/components/ui/touch-pad";
 import { ALL_IMAGE_ARRAY, TUddImage } from "@/constants/udd";
-import { useLocalSearchParams } from "expo-router";
-import { useCallback, useState } from "react";
+import { router, useLocalSearchParams } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
+import { TFinalScore } from "./gameOverScreen";
 
 const imageIds = ALL_IMAGE_ARRAY.map((arr) => arr.id);
 export default function StartScreen() {
@@ -19,9 +20,60 @@ export default function StartScreen() {
       player4: string;
       gameTime: string;
     }>();
+  const [gameTimeInSec, setGameTimeInSec] = useState<number>(+gameTime);
+  const [player1Score, setPlayer1Score] = useState<number>(0);
+  const [player2Score, setPlayer2Score] = useState<number>(0);
+  const [player3Score, setPlayer3Score] = useState<number>(0);
+  const [player4Score, setPlayer4Score] = useState<number>(0);
   const [id, setId] = useState<TUddImage["id"] | null>(null);
+  const [isGameStart, setIsGameStart] = useState<boolean>(false);
+  const getRandomNumberId = useCallback(() => {
+    const randomIndex = Math.floor(Math.random() * imageIds.length);
+    return imageIds[randomIndex];
+  }, []);
+  const scoreManager = useCallback(() => {
+    router.replace({
+      pathname: "/gameOverScreen",
+      params: {
+        player1: player1,
+        player1Score: player1Score.toString(),
+        player2: player2,
+        player2Score: player2Score.toString(),
+        player3: player3,
+        player3Score: player3Score.toString(),
+        player4: player4,
+        player4Score: player4Score.toString(),
+        gameTime: gameTime,
+      } satisfies TFinalScore,
+    });
+  }, [player1Score, player2Score, player3Score, player4Score]); //todo score dep goes here
+
+  useEffect(() => {
+    setTimeout(() => {
+      scoreManager();
+    }, gameTimeInSec * 1000);
+  }, [gameTimeInSec]);
+  useEffect(() => {
+    let timer: number;
+    if (!isGameStart)
+      return () => {
+        clearInterval(timer);
+      };
+    timer = setInterval(() => {
+      setId((selectedId) => {
+        let id = getRandomNumberId();
+        while (selectedId == id) {
+          id = getRandomNumberId();
+        }
+        return id;
+      });
+    }, 5000);
+    return () => {
+      clearInterval(timer);
+    };
+  }, [isGameStart]);
   const startGame = () => {
-    console.log("Game start");
+    setIsGameStart(() => true);
   };
   const RenderImg = useCallback(() => {
     const imageObj = ALL_IMAGE_ARRAY.find((img) => img.id == id);
@@ -41,6 +93,18 @@ export default function StartScreen() {
       ></ImageContainer>
     );
   }, [id]);
+
+  const playerManager = useCallback(
+    (playerSetter: React.Dispatch<React.SetStateAction<number>>) => {
+      const imageObj = ALL_IMAGE_ARRAY.find((img) => img.id == id);
+      if (imageObj?.canFly) {
+        playerSetter((prev) => prev + 10);
+      } else {
+        playerSetter((prev) => prev - 5);
+      }
+    },
+    [id]
+  );
   return (
     <ThemedView style={styles.mainContainer}>
       <ThemedView style={styles.container}>
@@ -49,12 +113,18 @@ export default function StartScreen() {
             <TouchPad
               containerStyle={[styles.player1]}
               playerName={player1}
+              onPressOut={() => {
+                playerManager(setPlayer1Score);
+              }}
             ></TouchPad>
           </View>
           <View style={styles.gridItem}>
             <TouchPad
               containerStyle={[styles.player2]}
               playerName={player2}
+              onPressOut={() => {
+                playerManager(setPlayer1Score);
+              }}
             ></TouchPad>
           </View>
         </View>
@@ -63,12 +133,18 @@ export default function StartScreen() {
             <TouchPad
               containerStyle={[styles.player3]}
               playerName={player3}
+              onPressOut={() => {
+                playerManager(setPlayer1Score);
+              }}
             ></TouchPad>
           </View>
           <View style={styles.gridItem}>
             <TouchPad
               containerStyle={[styles.player4]}
               playerName={player4}
+              onPressOut={() => {
+                playerManager(setPlayer1Score);
+              }}
             ></TouchPad>
           </View>
         </View>

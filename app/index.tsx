@@ -13,7 +13,6 @@ export default function HomeScreen() {
   const [player4, setPlayer4] = useState<string>();
   const [gameTime, setGameTime] = useState<number>(30);
   const sendGameDetail = useCallback(() => {
-    console.log({ player1, player2, player3, player4, gameTime });
     return { player1, player2, player3, player4, gameTime };
   }, [player1, player2, player3, player4, gameTime]);
   const navigate = () => {
@@ -36,31 +35,47 @@ export default function HomeScreen() {
   );
 
   return (
-    <ThemedView style={[styles.mainContainer]}>
-      <ThemedTextInput
-        style={[styles.input]}
-        placeholder="Enter Name of Player 1"
-        value={player1}
-        onChangeText={setPlayer1}
-      ></ThemedTextInput>
-      <ThemedTextInput
-        style={[styles.input]}
-        placeholder="Enter Name of Player 2"
-        value={player2}
-        onChangeText={setPlayer2}
-      ></ThemedTextInput>
-      <ThemedTextInput
-        style={[styles.input]}
-        placeholder="Enter Name of Player 3"
-        value={player3}
-        onChangeText={setPlayer3}
-      ></ThemedTextInput>
-      <ThemedTextInput
-        style={[styles.input]}
-        placeholder="Enter Name of Player 4"
-        value={player4}
-        onChangeText={setPlayer4}
-      ></ThemedTextInput>
+    <ThemedView style={[styles.mainContainer, styles.center]}>
+      <ThemedView style={[styles.inputContainer]}>
+        <ThemedText>Player 1 Name:</ThemedText>
+        <ThemedTextInput
+          style={[styles.input]}
+          placeholder="Enter Name of Player 1"
+          value={player1}
+          onChangeText={setPlayer1}
+        ></ThemedTextInput>
+      </ThemedView>
+
+      <ThemedView style={[styles.inputContainer]}>
+        <ThemedText>Player 2 Name:</ThemedText>
+        <ThemedTextInput
+          style={[styles.input]}
+          placeholder="Enter Name of Player 2"
+          value={player2}
+          onChangeText={setPlayer2}
+        ></ThemedTextInput>
+      </ThemedView>
+
+      <ThemedView style={[styles.inputContainer]}>
+        <ThemedText>Player 3 Name:</ThemedText>
+        <ThemedTextInput
+          style={[styles.input]}
+          placeholder="Enter Name of Player 3"
+          value={player3}
+          onChangeText={setPlayer3}
+        ></ThemedTextInput>
+      </ThemedView>
+
+      <ThemedView style={[styles.inputContainer]}>
+        <ThemedText>Player 4 Name:</ThemedText>
+        <ThemedTextInput
+          style={[styles.input]}
+          placeholder="Enter Name of Player 4"
+          value={player4}
+          onChangeText={setPlayer4}
+        ></ThemedTextInput>
+      </ThemedView>
+
       <ThemedText>{gameTime} sec</ThemedText>
       <Slider
         style={{ width: "100%", height: 40 }}
@@ -81,10 +96,22 @@ const styles = StyleSheet.create({
   mainContainer: {
     flex: 1,
     position: "relative",
+    gap: 20,
+  },
+  center: {
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 20,
+  },
+  inputContainer: {
+    width: "100%",
+    gap: 5,
   },
   input: {
     width: "100%",
-    height: 20,
     paddingBlock: 5,
+    borderWidth: 2,
+    borderColor: "currentColor",
+    borderRadius: 4,
   },
 });

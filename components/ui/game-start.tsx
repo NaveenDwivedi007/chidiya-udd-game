@@ -31,8 +31,11 @@ export function TimerContainer(
   }, [countDownNumber]);
   return (
     <ThemedView style={[styles.container, containerStyle]}>
-      <ThemedText type="title" style={[styles.textBox]}>
-        {countDownNumber}
+      <ThemedText
+        type="title"
+        style={[countDownNumber === 0 ? styles.startBox : styles.textBox]}
+      >
+        {countDownNumber === 0 ? "Game Starting.." : countDownNumber}
       </ThemedText>
     </ThemedView>
   );
@@ -51,8 +54,10 @@ const styles = StyleSheet.create({
   textBox: {
     textAlign: "center",
     fontSize: 100,
-    // width: 200,
-    // aspectRatio: 1 / 1,
     display: "contents",
+  },
+  startBox: {
+    fontSize: 50,
+    paddingBottom: 30,
   },
 });

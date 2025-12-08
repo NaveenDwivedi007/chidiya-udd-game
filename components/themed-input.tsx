@@ -16,7 +16,7 @@ export function ThemedTextInput({
   const color = useThemeColor({ light: lightColor, dark: darkColor }, "text");
 
   return (
-    <TextInput style={[{ color }, styles.size, style]} {...rest}></TextInput>
+    <TextInput style={[styles.size, style, { color }]} {...rest}></TextInput>
   );
 }
 
