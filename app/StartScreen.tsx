@@ -1,6 +1,5 @@
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
-import { ThemedText } from "@/components/themed-text";
 import { TimerContainer } from "@/components/ui/game-start";
 import { ImageContainer } from "@/components/ui/imageContainer";
 import { TouchPad } from "@/components/ui/touch-pad";
@@ -149,7 +148,7 @@ export default function StartScreen() {
         </View>
       </View>
       <RenderImg></RenderImg>
-      <ThemedText></ThemedText>
+      <Text></Text>
     </View>
   );
 }

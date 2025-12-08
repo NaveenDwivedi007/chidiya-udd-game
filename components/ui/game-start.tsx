@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { StyleProp, StyleSheet, View, ViewStyle } from "react-native";
-import { ThemedText } from "../themed-text";
+import { StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
 
 type TImageProps = {
   containerStyle?: StyleProp<ViewStyle>;
@@ -30,12 +29,9 @@ export function TimerContainer(
   }, [countDownNumber]);
   return (
     <View style={[styles.container, containerStyle]}>
-      <ThemedText
-        type="title"
-        style={[countDownNumber === 0 ? styles.startBox : styles.textBox]}
-      >
+      <Text style={[countDownNumber === 0 ? styles.startBox : styles.textBox]}>
         {countDownNumber === 0 ? "Game Starting.." : countDownNumber}
-      </ThemedText>
+      </Text>
     </View>
   );
 }

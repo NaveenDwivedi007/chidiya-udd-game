@@ -1,9 +1,8 @@
 import { ThemedTextInput } from "@/components/themed-input";
-import { ThemedText } from "@/components/themed-text";
 import Slider from "@react-native-community/slider";
 import { router } from "expo-router";
 import React, { useCallback, useMemo, useState } from "react";
-import { Button, StyleSheet, View } from "react-native";
+import { Button, StyleSheet, Text, View } from "react-native";
 
 export default function HomeScreen() {
   const [player1, setPlayer1] = useState<string>();
@@ -36,7 +35,7 @@ export default function HomeScreen() {
   return (
     <View style={[styles.mainContainer, styles.center]}>
       <View style={[styles.inputContainer]}>
-        <ThemedText>Player 1 Name:</ThemedText>
+        <Text>Player 1 Name:</Text>
         <ThemedTextInput
           style={[styles.input]}
           placeholder="Enter Name of Player 1"
@@ -46,7 +45,7 @@ export default function HomeScreen() {
       </View>
 
       <View style={[styles.inputContainer]}>
-        <ThemedText>Player 2 Name:</ThemedText>
+        <Text>Player 2 Name:</Text>
         <ThemedTextInput
           style={[styles.input]}
           placeholder="Enter Name of Player 2"
@@ -56,7 +55,7 @@ export default function HomeScreen() {
       </View>
 
       <View style={[styles.inputContainer]}>
-        <ThemedText>Player 3 Name:</ThemedText>
+        <Text>Player 3 Name:</Text>
         <ThemedTextInput
           style={[styles.input]}
           placeholder="Enter Name of Player 3"
@@ -66,7 +65,7 @@ export default function HomeScreen() {
       </View>
 
       <View style={[styles.inputContainer]}>
-        <ThemedText>Player 4 Name:</ThemedText>
+        <Text>Player 4 Name:</Text>
         <ThemedTextInput
           style={[styles.input]}
           placeholder="Enter Name of Player 4"
@@ -75,7 +74,7 @@ export default function HomeScreen() {
         ></ThemedTextInput>
       </View>
 
-      <ThemedText>{gameTime} sec</ThemedText>
+      <Text>{gameTime} sec</Text>
       <Slider
         style={{ width: "100%", height: 40 }}
         minimumValue={1}
