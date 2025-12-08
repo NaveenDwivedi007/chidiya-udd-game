@@ -5,9 +5,9 @@ import {
   ImageSourcePropType,
   StyleProp,
   StyleSheet,
+  View,
   ViewStyle,
 } from "react-native";
-import { ThemedView } from "../themed-view";
 
 type TImageProps = {
   containerStyle?: StyleProp<ViewStyle>;
@@ -32,13 +32,13 @@ export function ImageContainer({
   }, [audioSource]);
 
   return (
-    <ThemedView style={[styles.imageContainer, containerStyle]}>
+    <View style={[styles.imageContainer, containerStyle]}>
       <Image
         style={[styles.img]}
         source={imageSource}
         resizeMode="contain"
       ></Image>
-    </ThemedView>
+    </View>
   );
 }
 

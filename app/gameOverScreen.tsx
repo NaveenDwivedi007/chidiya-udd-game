@@ -1,8 +1,7 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { HapticTab } from "@/components/haptic-tab";
 import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useMemo } from "react";
 
@@ -88,7 +87,7 @@ export default function StartScreen() {
     });
   }, [player1, player2, player3, player4, gameTime]);
   return (
-    <ThemedView style={styles.mainContainer}>
+    <View style={styles.mainContainer}>
       <ThemedText>{gameOutCome}</ThemedText>
       {/* score card goes here */}
       <HapticTab onPress={restartGame}>
@@ -97,7 +96,7 @@ export default function StartScreen() {
       <HapticTab onPress={goToHomeScreen}>
         <ThemedText>Home</ThemedText>
       </HapticTab>
-    </ThemedView>
+    </View>
   );
 }
 

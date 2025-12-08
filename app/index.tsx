@@ -1,10 +1,9 @@
 import { ThemedTextInput } from "@/components/themed-input";
 import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
 import Slider from "@react-native-community/slider";
 import { router } from "expo-router";
 import React, { useCallback, useMemo, useState } from "react";
-import { Button, StyleSheet } from "react-native";
+import { Button, StyleSheet, View } from "react-native";
 
 export default function HomeScreen() {
   const [player1, setPlayer1] = useState<string>();
@@ -35,8 +34,8 @@ export default function HomeScreen() {
   );
 
   return (
-    <ThemedView style={[styles.mainContainer, styles.center]}>
-      <ThemedView style={[styles.inputContainer]}>
+    <View style={[styles.mainContainer, styles.center]}>
+      <View style={[styles.inputContainer]}>
         <ThemedText>Player 1 Name:</ThemedText>
         <ThemedTextInput
           style={[styles.input]}
@@ -44,9 +43,9 @@ export default function HomeScreen() {
           value={player1}
           onChangeText={setPlayer1}
         ></ThemedTextInput>
-      </ThemedView>
+      </View>
 
-      <ThemedView style={[styles.inputContainer]}>
+      <View style={[styles.inputContainer]}>
         <ThemedText>Player 2 Name:</ThemedText>
         <ThemedTextInput
           style={[styles.input]}
@@ -54,9 +53,9 @@ export default function HomeScreen() {
           value={player2}
           onChangeText={setPlayer2}
         ></ThemedTextInput>
-      </ThemedView>
+      </View>
 
-      <ThemedView style={[styles.inputContainer]}>
+      <View style={[styles.inputContainer]}>
         <ThemedText>Player 3 Name:</ThemedText>
         <ThemedTextInput
           style={[styles.input]}
@@ -64,9 +63,9 @@ export default function HomeScreen() {
           value={player3}
           onChangeText={setPlayer3}
         ></ThemedTextInput>
-      </ThemedView>
+      </View>
 
-      <ThemedView style={[styles.inputContainer]}>
+      <View style={[styles.inputContainer]}>
         <ThemedText>Player 4 Name:</ThemedText>
         <ThemedTextInput
           style={[styles.input]}
@@ -74,7 +73,7 @@ export default function HomeScreen() {
           value={player4}
           onChangeText={setPlayer4}
         ></ThemedTextInput>
-      </ThemedView>
+      </View>
 
       <ThemedText>{gameTime} sec</ThemedText>
       <Slider
@@ -88,7 +87,7 @@ export default function HomeScreen() {
         value={renderGameTime}
       />
       <Button title="Start Game" onPress={navigate}></Button>
-    </ThemedView>
+    </View>
   );
 }
 

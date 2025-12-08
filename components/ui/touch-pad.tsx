@@ -1,8 +1,13 @@
 import { useState } from "react";
-import { Pressable, StyleProp, StyleSheet, ViewStyle } from "react-native";
+import {
+  Pressable,
+  StyleProp,
+  StyleSheet,
+  View,
+  ViewStyle,
+} from "react-native";
 import { PressableProps } from "react-native/Libraries/Components/Pressable/Pressable";
 import { ThemedText } from "../themed-text";
-import { ThemedView } from "../themed-view";
 
 type TTouchPadProps = {
   playerName: string;
@@ -47,9 +52,9 @@ export function TouchPad({
       }}
       {...rest}
     >
-      <ThemedView>
+      <View>
         <ThemedText type="title">{playerName}</ThemedText>
-      </ThemedView>
+      </View>
     </Pressable>
   );
 }

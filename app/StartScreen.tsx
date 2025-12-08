@@ -1,7 +1,6 @@
 import { StyleSheet, View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
 import { TimerContainer } from "@/components/ui/game-start";
 import { ImageContainer } from "@/components/ui/imageContainer";
 import { TouchPad } from "@/components/ui/touch-pad";
@@ -106,8 +105,8 @@ export default function StartScreen() {
     [id]
   );
   return (
-    <ThemedView style={styles.mainContainer}>
-      <ThemedView style={styles.container}>
+    <View style={styles.mainContainer}>
+      <View style={styles.container}>
         <View style={styles.row}>
           <View style={styles.gridItem}>
             <TouchPad
@@ -148,10 +147,10 @@ export default function StartScreen() {
             ></TouchPad>
           </View>
         </View>
-      </ThemedView>
+      </View>
       <RenderImg></RenderImg>
       <ThemedText></ThemedText>
-    </ThemedView>
+    </View>
   );
 }
 
