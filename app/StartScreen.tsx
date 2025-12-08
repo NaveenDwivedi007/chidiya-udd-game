@@ -2,17 +2,37 @@ import { StyleSheet, View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
+import { TimerContainer } from "@/components/ui/game-start";
 import { ImageContainer } from "@/components/ui/imageContainer";
 import { TouchPad } from "@/components/ui/touch-pad";
 import { ALL_IMAGE_ARRAY, TUddImage } from "@/constants/udd";
+import { useLocalSearchParams } from "expo-router";
 import { useCallback, useState } from "react";
 
 const imageIds = ALL_IMAGE_ARRAY.map((arr) => arr.id);
 export default function StartScreen() {
-  const [id, setId] = useState<TUddImage["id"] | null>("1");
+  const { player1, player2, player3, player4, gameTime } =
+    useLocalSearchParams<{
+      player1: string;
+      player2: string;
+      player3: string;
+      player4: string;
+      gameTime: string;
+    }>();
+  const [id, setId] = useState<TUddImage["id"] | null>(null);
+  const startGame = () => {
+    console.log("Game start");
+  };
   const RenderImg = useCallback(() => {
     const imageObj = ALL_IMAGE_ARRAY.find((img) => img.id == id);
-    if (!imageObj) return <></>;
+    if (!imageObj)
+      return (
+        <TimerContainer
+          containerStyle={[styles.imageContainer]}
+          countDownStartFrom={5}
+          onCountDownFinish={startGame}
+        ></TimerContainer>
+      );
     return (
       <ImageContainer
         containerStyle={[styles.imageContainer]}
@@ -26,26 +46,35 @@ export default function StartScreen() {
       <ThemedView style={styles.container}>
         <View style={styles.row}>
           <View style={styles.gridItem}>
-            <TouchPad></TouchPad>
+            <TouchPad
+              containerStyle={[styles.player1]}
+              playerName={player1}
+            ></TouchPad>
           </View>
           <View style={styles.gridItem}>
-            <ThemedText type="title">2</ThemedText>
+            <TouchPad
+              containerStyle={[styles.player2]}
+              playerName={player2}
+            ></TouchPad>
           </View>
         </View>
         <View style={styles.row}>
           <View style={styles.gridItem}>
-            <ThemedText type="title">3</ThemedText>
+            <TouchPad
+              containerStyle={[styles.player3]}
+              playerName={player3}
+            ></TouchPad>
           </View>
           <View style={styles.gridItem}>
-            <ThemedText type="title">4</ThemedText>
+            <TouchPad
+              containerStyle={[styles.player4]}
+              playerName={player4}
+            ></TouchPad>
           </View>
         </View>
       </ThemedView>
       <RenderImg></RenderImg>
-      {/* <ImageContainer
-        containerStyle={[styles.imageContainer]}
-        imageSource={0}
-      ></ImageContainer> */}
+      <ThemedText></ThemedText>
     </ThemedView>
   );
 }
@@ -88,5 +117,18 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 10,
+  },
+
+  player1: {
+    backgroundColor: "rgb(134 37 37)",
+  },
+  player2: {
+    backgroundColor: "rgb(150 150 4)",
+  },
+  player3: {
+    backgroundColor: "rgb(40 40 139)",
+  },
+  player4: {
+    backgroundColor: "rgb(26 89 26)",
   },
 });
