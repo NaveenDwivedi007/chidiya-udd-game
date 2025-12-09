@@ -1,18 +1,18 @@
 import { useCallback, useState } from "react";
 import {
-  Pressable,
   StyleProp,
   StyleSheet,
   Text,
+  TouchableOpacity,
+  TouchableOpacityProps,
   View,
   ViewStyle,
 } from "react-native";
-import { PressableProps } from "react-native/Libraries/Components/Pressable/Pressable";
 
 type TTouchPadProps = {
   playerName: string;
   containerStyle?: StyleProp<ViewStyle>;
-} & PressableProps;
+} & TouchableOpacityProps;
 
 export function TouchPad({
   containerStyle,
@@ -23,20 +23,14 @@ export function TouchPad({
 }: TTouchPadProps) {
   const [isPressed, setIsPress] = useState(false);
   const onPress = useCallback(() => {
-    console.log("I am Pressed");
     setIsPress(() => true);
   }, [isPressed]);
   const onLift = useCallback(() => {
-    console.log("I am Lift");
     setIsPress(() => false);
   }, [isPressed]);
   return (
-    <Pressable
-      style={[
-        style.container,
-        containerStyle,
-        isPressed ? style.isPressed : style.isPressedOut,
-      ]}
+    <TouchableOpacity
+      style={[style.container, containerStyle]}
       onPressIn={(e) => {
         onPress();
         if (onPressIn instanceof Function) {
@@ -55,7 +49,7 @@ export function TouchPad({
       <View>
         <Text>{playerName}</Text>
       </View>
-    </Pressable>
+    </TouchableOpacity>
   );
 }
 
@@ -69,11 +63,5 @@ const style = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     padding: 20,
-  },
-  isPressed: {
-    opacity: 0.4,
-  },
-  isPressedOut: {
-    opacity: 1,
   },
 });

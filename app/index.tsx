@@ -26,7 +26,6 @@ export default function HomeScreen() {
   }, [gameTime]);
   const gameTimeSelectHandler = useCallback(
     (e: any) => {
-      console.log({ e });
       setGameTime(() => e * 30);
     },
     [gameTime]

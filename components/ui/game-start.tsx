@@ -16,13 +16,15 @@ export function TimerContainer(
 ) {
   const [countDownNumber, setCountDownNumber] = useState(countDownStartFrom);
   useEffect(() => {
-    if (countDownNumber < 1) {
-      onCountDownFinish();
-      return;
-    }
     const timer = setTimeout(() => {
       setCountDownNumber((countDown) => countDown - 1);
     }, 1000);
+    if (countDownNumber < 1) {
+      onCountDownFinish();
+      return () => {
+        clearTimeout(timer);
+      };
+    }
     return () => {
       clearTimeout(timer);
     };
@@ -30,7 +32,7 @@ export function TimerContainer(
   return (
     <View style={[styles.container, containerStyle]}>
       <Text style={[countDownNumber === 0 ? styles.startBox : styles.textBox]}>
-        {countDownNumber === 0 ? "Game Starting.." : countDownNumber}
+        {countDownNumber === 0 ? "Game Starting.." : countDownNumber.toString()}
       </Text>
     </View>
   );
@@ -39,20 +41,21 @@ export function TimerContainer(
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    height: 100,
+    // height: 100,
     justifyContent: "flex-end",
     alignItems: "center",
     padding: 10,
     borderCurve: "continuous",
     borderRadius: 20,
+    backgroundColor: "#234C6A",
   },
   textBox: {
-    textAlign: "center",
+    // textAlign: "center",
+    paddingHorizontal: 20,
     fontSize: 100,
-    display: "contents",
   },
   startBox: {
     fontSize: 50,
-    paddingBottom: 30,
+    // paddingBottom: 30,
   },
 });

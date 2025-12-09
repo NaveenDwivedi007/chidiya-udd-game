@@ -17,7 +17,7 @@ export const ALL_IMAGE_ARRAY: TUddImage[] = [
   {
     imageUrl: DOG_IMG,
     sound: TEST_SOUND_2,
-    canFly: false,
+    canFly: true,
     id: "2",
   },
 ] as const;

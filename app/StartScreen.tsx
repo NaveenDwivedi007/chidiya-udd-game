@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 import { TimerContainer } from "@/components/ui/game-start";
 import { ImageContainer } from "@/components/ui/imageContainer";
@@ -45,12 +45,16 @@ export default function StartScreen() {
       } satisfies TFinalScore,
     });
   }, [player1Score, player2Score, player3Score, player4Score]); //todo score dep goes here
-
+  const [isGameOver, setIsGameOver] = useState(false);
   useEffect(() => {
     setTimeout(() => {
-      scoreManager();
-    }, gameTimeInSec * 1000);
+      setIsGameOver(true);
+    }, (gameTimeInSec + 5) * 1000);
   }, [gameTimeInSec]);
+  useEffect(() => {
+    if (!isGameOver) return;
+    scoreManager();
+  }, [isGameOver, player1Score, player2Score, player3Score, player4Score]);
   useEffect(() => {
     let timer: number;
     if (!isGameStart)
@@ -65,7 +69,7 @@ export default function StartScreen() {
         }
         return id;
       });
-    }, 5000);
+    }, 1500);
     return () => {
       clearInterval(timer);
     };
@@ -121,7 +125,7 @@ export default function StartScreen() {
               containerStyle={[styles.player2]}
               playerName={player2}
               onPressOut={() => {
-                playerManager(setPlayer1Score);
+                playerManager(setPlayer2Score);
               }}
             ></TouchPad>
           </View>
@@ -132,7 +136,7 @@ export default function StartScreen() {
               containerStyle={[styles.player3]}
               playerName={player3}
               onPressOut={() => {
-                playerManager(setPlayer1Score);
+                playerManager(setPlayer3Score);
               }}
             ></TouchPad>
           </View>
@@ -141,14 +145,13 @@ export default function StartScreen() {
               containerStyle={[styles.player4]}
               playerName={player4}
               onPressOut={() => {
-                playerManager(setPlayer1Score);
+                playerManager(setPlayer4Score);
               }}
             ></TouchPad>
           </View>
         </View>
       </View>
       <RenderImg></RenderImg>
-      <Text></Text>
     </View>
   );
 }

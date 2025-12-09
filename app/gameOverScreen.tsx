@@ -28,7 +28,6 @@ export default function StartScreen() {
     gameTime,
   } = useLocalSearchParams<TFinalScore>();
   const sendGameDetail = useCallback(() => {
-    console.log({ player1, player2, player3, player4, gameTime });
     return { player1, player2, player3, player4, gameTime };
   }, [player1, player2, player3, player4, gameTime]);
   const restartGame = useCallback(() => {
